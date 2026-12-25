@@ -73,7 +73,7 @@ export async function scorePostsWithGemini(
     '- "external_id": string (exact match from input)',
     '- "intent_score": integer between 1 and 10',
     '- "reason": concise 1-sentence explanation of why this is or is not a lead',
-    '- "suggested_reply": helpful, non-spammy reply draft tailored to the post (empty string if score < 7)',
+    '- "suggested_reply": Draft suggested_reply as a genuinely helpful, peer-to-peer comment that answers their question directly without mentioning any fake product or sounding promotional (empty string if score < 7)',
     "",
     "Posts to score:",
     JSON.stringify(inputPayload),
