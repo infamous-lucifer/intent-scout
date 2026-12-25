@@ -35,6 +35,17 @@ flowchart LR
     UI <--> DB
 ```
 
+## Screenshots
+
+### Web Dashboard — High-Intent Leads
+![IntentScout Dashboard - High-Intent Leads](docs/dashboard-leads.jpg)
+
+### Web Dashboard — Monitor Management
+![IntentScout Dashboard - Monitors](docs/dashboard-monitors.jpg)
+
+### Daily Digest Email (Resend)
+![IntentScout Daily Digest Email](docs/digest-email.jpg)
+
 ## Key Engineering Decisions
 
 - **Batched Structured Inference (Subrequest & Token Efficiency):** Cloudflare Workers Free tier caps each invocation at 50 subrequests. Rather than making 1 LLM call per post, IntentScout batches up to 15 unseen posts into a single `fetch` call to `gemini-2.5-flash` with `responseMimeType: "application/json"`, enforcing a strict JSON array contract (`external_id`, `intent_score`, `reason`, `suggested_reply`).
