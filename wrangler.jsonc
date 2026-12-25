@@ -1,0 +1,22 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "intent-scout",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-01-01",
+  "observability": {
+    "enabled": true
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "intent-scout-db",
+      "database_id": "10971136-7d9f-4bc9-8a3b-b4b6f5e971b4"
+    }
+  ],
+  "triggers": {
+    "crons": [
+      "0 */4 * * *",
+      "0 3 * * *"
+    ]
+  }
+}
